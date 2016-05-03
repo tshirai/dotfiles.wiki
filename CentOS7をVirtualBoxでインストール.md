@@ -55,7 +55,6 @@ sudo yum upgrade
 
 ```
 sudo yum install -y openssh git zsh
-sudo yum install -y telnet wget bind-utils nc tcpdump ngrep
 ```
 
 ### sshd
@@ -78,8 +77,19 @@ UseDNS=no
 
 ### dotfiles
 
+* 取得
+
 ```sh
 git clone git@github.com:tshirai/dotfiles.git
 # または
 https://github.com/tshirai/dotfiles.git
 ```
+
+* 実行
+
+```
+bin/yum_install.sh
+bin/install_config.py -a
+bin/install_python.sh
+bin/install_cask.sh
+``
