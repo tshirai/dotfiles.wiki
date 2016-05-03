@@ -30,6 +30,7 @@ VirtualBox
 
 * sudo nmtui
  * 静的IPを付ける。VirtualBoxの環境設定 > network > ... のゲートウェイと同じネットワークで適当な値を設定する
+ * DNSは設定しない
 * sudo systemctl restart NetworkManager
 * ip a
 
@@ -44,4 +45,23 @@ SELINUX=disabled
 ### インストール
 
 * sudo yum install -y openssh git zsh
+
+### sshd
+
+* sudo vi /etc/ssh/sshd_config
+ * たぶん逆引きできず接続が遅い
+
+```
+UseDNS=no
+```
+
+* sudo vi /etc/hosts
+ * hostsに書いてhostname -iで引けるようにする
+
+```
+{ip} {host}
+```
+
+このあたりで一度再起動して、ホストマシンからのsshとゲストマシンから外部への接続を確認する。
+
 
