@@ -85,11 +85,20 @@ git clone git@github.com:tshirai/dotfiles.git
 https://github.com/tshirai/dotfiles.git
 ```
 
-* 実行
+* いろいろインストール
+ * pythonのバージョンを指定するならbin/install_python.shを修正
 
 ```
 bin/yum_install.sh
 bin/install_config.py -a
 bin/install_python.sh
 bin/install_cask.sh
-``
+```
+
+* 時間がかかる
+ * rubyのバージョンを指定するならbin/install_ruby.shを修正
+
+```
+bin/install_npm.sh
+bin/install_rbenv.sh
+```
