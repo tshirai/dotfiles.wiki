@@ -25,15 +25,6 @@ VirtualBox
 * sudo visudo
  * wheelをNOPASSWDにする
 
-
-### ネットワーク
-
-* sudo nmtui
- * 静的IPを付ける。VirtualBoxの環境設定 > network > ... のゲートウェイと同じネットワークで適当な値を設定する
- * DNSは設定しない
-* sudo systemctl restart NetworkManager
-* ip a
-
 ### SELinux
 
 * sudo vi /etc/sysconfig/selinux
@@ -42,9 +33,30 @@ VirtualBox
 SELINUX=disabled
 ```
 
+### yum upgrade
+
+```
+sudo yum upgrade
+```
+
+### ネットワーク
+
+* sudo nmtui
+ * 静的IPを付ける。VirtualBoxの環境設定 > network > ... のゲートウェイと同じネットワークで適当な値を設定する
+ * 他のゲストと同じアドレスを付けると不安定になるので避ける(他のゲストの様子を見るために起動すると、落としてもつながらなくなるなど)
+ * ex. 192.168.56.109/24 (ここでネットワークマスクも指定する)
+ * DNSは設定しない
+* sudo systemctl restart NetworkManager
+* sudo systemctl restart network
+* ip a
+* curl http://google.com
+
 ### インストール
 
-* sudo yum install -y openssh git zsh
+```
+sudo yum install -y openssh git zsh
+sudo yum install -y telnet wget bind-utils nc tcpdump ngrep
+```
 
 ### sshd
 
@@ -64,4 +76,10 @@ UseDNS=no
 
 このあたりで一度再起動して、ホストマシンからのsshとゲストマシンから外部への接続を確認する。
 
+### dotfiles
 
+```sh
+git clone git@github.com:tshirai/dotfiles.git
+# または
+https://github.com/tshirai/dotfiles.git
+```
