@@ -52,9 +52,9 @@ default via 10.0.2.2 dev enp0s3  proto static  metric 100
 * sudo nmtui
  * このネットワークはデフォルトのルートには使用しない
  * 静的IPを付ける。VirtualBoxの環境設定 > network > ... のゲートウェイと同じネットワークで適当な値を設定する
- * 他のゲストと同じアドレスを付けると不安定になるので避ける(他のゲストの様子を見るために起動すると、落としてもつながらなくなるなど)
+ * 他のゲストと同じアドレスを付けると不安定になるので避ける(他のゲストの様子を見るために起動すると、落としてもつながらなくなるなど) → 勘違いかもしれない。
  * ex. 192.168.56.109/24 (ここでネットワークマスクも指定する)
- * DNSは設定しない
+ * DNSは8.8.8.8と8.8.4.4
 * sudo systemctl restart NetworkManager
 * sudo systemctl restart network
 * ip a
